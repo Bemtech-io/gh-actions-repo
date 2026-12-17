@@ -11,6 +11,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Show OS
+        shell: bash
         run: |
           echo "This job is running on a $RUNNER_OS runner."
   macos-echo:
