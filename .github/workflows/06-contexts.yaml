@@ -9,10 +9,15 @@ on:
 
 env:
   MY_VAR: Hello
+  MY_WORKFLOW_VAR: "workflow"
+  MY_OVERWRITTEN_VAR: "workflow"
 
 run-name: 06 - Contexts | DEBUG - ${{ inputs.debug }}
 jobs:
   echo-data:
+    env:
+      MY_JOB_VAR: "job"
+      MY_OVERWRITTEN_VAR: "job"
     runs-on: ubuntu-latest
     steps:
       - name: Display Information
@@ -26,3 +31,13 @@ jobs:
           echo "Run number: ${{github.run_id}}"
       - name: Retrieve Variable
         run: echo "$MY_VAR World"
+      - name: Print Env Variables
+        env:
+          MY_OVERWRITTEN_VAR: "step"
+        run: |
+          echo "Workflow env:  $MY_WORKFLOW_VAR"
+          echo "Overwritten env: $MY_OVERWRITTEN_VAR"
+      - name: Second Print Env Variables
+        run: |
+          echo "Workflow env:  $MY_WORKFLOW_VAR"
+          echo "Overwritten env: $MY_OVERWRITTEN_VAR"
