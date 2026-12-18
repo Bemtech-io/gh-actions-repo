@@ -1,9 +1,16 @@
 name: 06 - Contexts
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      debug:
+        type: boolean
+        default: false
+
 env:
   MY_VAR: Hello
 
-run-name: My custom workflow run name - ${{ runner.os }}
-on: [push, workflow_dispatch]
+run-name: 06 - Contexts | DEBUG - ${{ inputs.debug }}
 jobs:
   echo-data:
     runs-on: ubuntu-latest
