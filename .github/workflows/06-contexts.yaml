@@ -1,6 +1,8 @@
 name: 06 - Contexts
 env:
   MY_VAR: Hello
+
+run-name: My custom workflow run name - ${{ runner.os }}
 on: [push, workflow_dispatch]
 jobs:
   echo-data:
