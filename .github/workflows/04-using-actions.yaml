@@ -10,5 +10,5 @@ jobs:
         uses: actions/setup-node@v7
       - name: Install Dependencies
         run: |
-          npm cd 04-using-actions/react-app
+          cd 04-using-actions/react-app
           npm ci
